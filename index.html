@@ -201,7 +201,11 @@ footer a{display:block;color:#bdc9c9;font-size:13px;margin:10px 0}
 .restaurant-card h3{font-size:18px;color:var(--dark);margin:7px 0}
 .restaurant-meta{font-size:13px;color:var(--muted);line-height:1.9}
 .demo-label{display:inline-block;background:#fff1e8;color:#a9582d;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:800}
-.restaurant-action{margin-top:13px;background:var(--dark);color:#fff;border-radius:10px;padding:10px 14px;font-weight:700;width:100%}
+.restaurant-action{display:block;text-align:center;margin-top:13px;background:var(--dark);color:#fff;border-radius:10px;padding:10px 14px;font-weight:700;width:100%}
+.restaurant-social{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.restaurant-social a{font-size:12px;font-weight:800;color:var(--dark2);border:1px solid var(--border);border-radius:9px;padding:7px 10px;background:#fbfbf8}
+.restaurant-social a:hover{border-color:var(--orange);color:#b96535}
+.restaurant-card .restaurant-meta a{color:var(--dark);text-decoration:underline}
 .directory-note{font-size:12px;color:var(--muted);margin-top:15px;line-height:1.8}
 @media(max-width:800px){.restaurant-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.restaurant-tools{grid-template-columns:1fr}.restaurant-grid{grid-template-columns:1fr}.restaurant-card img{height:210px}}
@@ -305,59 +309,59 @@ footer a{display:block;color:#bdc9c9;font-size:13px;margin:10px 0}
       <article class="restaurant-card" data-name="blacksmith بلاك سميث rue des orangers" data-cuisine="مغربية">
         <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85" alt="أطباق مشوية - صورة توضيحية">
         <div class="restaurant-card-body">
-          <span class="demo-label">مطعم مدرج في الدليل</span>
+          <span class="demo-label">الصورة الحالية توضيحية</span>
           <h3>Blacksmith Agadir</h3>
-          <p class="restaurant-meta">📍 2 Rue des Orangers، أكادير<br>🍽️ مغربية وعالمية، مشويات وبرغر وبيتزا<br>⭐ 4.6/5 · 287 مراجعة<br>☎️ +212 8 08 60 04 01</p>
-          <a class="restaurant-action" href="https://www.google.com/maps/search/?api=1&query=Blacksmith+Agadir" target="_blank" rel="noopener">الموقع والاتجاهات</a>
+          <p class="restaurant-meta">📍 2 Rue des Orangers، أكادير<br>🍽️ مغربية وعالمية، مشويات وبرغر وبيتزا<br>⭐ 4.6/5 · 287 مراجعة<br>☎️ <a href="tel:+212808600401">+212 8 08 60 04 01</a></p>
+          <div class="restaurant-social"><a href="https://www.instagram.com/theblacksmi.th/" target="_blank" rel="noopener">Instagram الرسمي</a></div><a class="restaurant-action" href="https://www.google.com/maps/search/?api=1&query=Blacksmith+Agadir" target="_blank" rel="noopener">الموقع والاتجاهات</a>
         </div>
       </article>
       <article class="restaurant-card" data-name="restaurant rafiq رفيق boulevard hassan ii" data-cuisine="مغربية">
         <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85" alt="طبق طعام - صورة توضيحية">
         <div class="restaurant-card-body">
-          <span class="demo-label">مطعم مدرج في الدليل</span>
+          <span class="demo-label">الصورة الحالية توضيحية</span>
           <h3>Restaurant Rafiq</h3>
-          <p class="restaurant-meta">📍 Boulevard Hassan II، Immeuble Assoulil، أكادير<br>🍽️ مأكولات مغربية ومقهى<br>⭐ 4.6/5 · 484 مراجعة<br>☎️ +212 5 28 84 25 37</p>
-          <a class="restaurant-action" href="https://www.google.com/maps/search/?api=1&query=Restaurant+Rafiq+Agadir" target="_blank" rel="noopener">الموقع والاتجاهات</a>
+          <p class="restaurant-meta">📍 Boulevard Hassan II، Immeuble Assoulil، أكادير<br>🍽️ مأكولات مغربية ومقهى<br>⭐ 4.6/5 · 484 مراجعة<br>☎️ <a href="tel:+212528842537">+212 5 28 84 25 37</a></p>
+          <div class="restaurant-social"><a href="https://www.facebook.com/RESTAURANT-RAFIQ-1140029032738917/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/restaurant_rafiq/" target="_blank" rel="noopener">Instagram</a></div><a class="restaurant-action" href="https://www.google.com/maps/search/?api=1&query=Restaurant+Rafiq+Agadir" target="_blank" rel="noopener">الموقع والاتجاهات</a>
         </div>
       </article>
       <article class="restaurant-card" data-name="pure passion بيور باشن marina" data-cuisine="عالمية">
         <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=85" alt="مطعم راقٍ - صورة توضيحية">
         <div class="restaurant-card-body">
-          <span class="demo-label">مطعم مدرج في الدليل</span>
+          <span class="demo-label">الصورة الحالية توضيحية</span>
           <h3>Pure Passion</h3>
-          <p class="restaurant-meta">📍 Résidence N°02 M1، Complexe Marina، أكادير<br>🍽️ مأكولات بحرية وأطباق أوروبية<br>⭐ 4.5/5 · 2,993 مراجعة<br>☎️ +212 5 28 84 01 20</p>
-          <a class="restaurant-action" href="https://www.google.com/maps/search/?api=1&query=Pure+Passion+Agadir" target="_blank" rel="noopener">الموقع والاتجاهات</a>
+          <p class="restaurant-meta">📍 Résidence N°02 M1، Complexe Marina، أكادير<br>🍽️ مأكولات بحرية وأطباق أوروبية<br>⭐ 4.5/5 · 2,993 مراجعة<br>☎️ <a href="tel:+212528840120">+212 5 28 84 01 20</a></p>
+          <div class="restaurant-social"><a href="https://www.purepassion.ma/marina-agadir/" target="_blank" rel="noopener">الموقع الرسمي</a><a href="https://www.instagram.com/restaurant.pure.passion/" target="_blank" rel="noopener">Instagram</a></div><a class="restaurant-action" href="https://www.google.com/maps/search/?api=1&query=Pure+Passion+Agadir" target="_blank" rel="noopener">الموقع والاتجاهات</a>
         </div>
       </article>
       <article class="restaurant-card" data-name="ô playa او بلايا front de mer" data-cuisine="عالمية">
         <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=85" alt="مطعم على البحر - صورة توضيحية">
         <div class="restaurant-card-body">
-          <span class="demo-label">مطعم مدرج في الدليل</span>
+          <span class="demo-label">الصورة الحالية توضيحية</span>
           <h3>Ô Playa</h3>
-          <p class="restaurant-meta">📍 Front de mer، Lot N°5، شاطئ أكادير<br>🍽️ مطعم على الواجهة البحرية<br>⭐ 4.4/5 · 1,538 مراجعة<br>☎️ +212 5 28 84 58 67</p>
-          <a class="restaurant-action" href="https://www.google.com/maps/search/?api=1&query=O+Playa+Agadir" target="_blank" rel="noopener">الموقع والاتجاهات</a>
+          <p class="restaurant-meta">📍 Front de mer، Lot N°5، شاطئ أكادير<br>🍽️ مطعم على الواجهة البحرية<br>⭐ 4.4/5 · 1,538 مراجعة<br>☎️ <a href="tel:+212528845867">+212 5 28 84 58 67</a></p>
+          <div class="restaurant-social"><a href="https://www.instagram.com/restaurant_oplaya/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/oplaya" target="_blank" rel="noopener">Facebook</a></div><a class="restaurant-action" href="https://www.google.com/maps/search/?api=1&query=O+Playa+Agadir" target="_blank" rel="noopener">الموقع والاتجاهات</a>
         </div>
       </article>
       <article class="restaurant-card" data-name="ma poele smoke house ما بوال" data-cuisine="مشويات">
         <img src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=900&q=85" alt="مشويات - صورة توضيحية">
         <div class="restaurant-card-body">
-          <span class="demo-label">مطعم مدرج في الدليل</span>
+          <span class="demo-label">الصورة الحالية توضيحية</span>
           <h3>Ma Poêle Smoke House</h3>
-          <p class="restaurant-meta">📍 Local 18، Rue de l'Hôtel de Ville، أكادير<br>🍽️ مشويات على الحطب وأطباق متنوعة<br>⭐ 4.8/5 · 1,276 مراجعة<br>☎️ +212 6 79 52 32 57</p>
-          <a class="restaurant-action" href="https://www.google.com/maps/search/?api=1&query=Ma+Poele+Smoke+House+Agadir" target="_blank" rel="noopener">الموقع والاتجاهات</a>
+          <p class="restaurant-meta">📍 Local 18، Rue de l'Hôtel de Ville، أكادير<br>🍽️ مشويات على الحطب وأطباق متنوعة<br>⭐ 4.8/5 · 1,276 مراجعة<br>☎️ <a href="tel:+212679523257">+212 6 79 52 32 57</a></p>
+          <div class="restaurant-social"><a href="https://poelesmokehouse.com/" target="_blank" rel="noopener">الموقع الرسمي والقائمة</a></div><a class="restaurant-action" href="https://www.google.com/maps/search/?api=1&query=Ma+Poele+Smoke+House+Agadir" target="_blank" rel="noopener">الموقع والاتجاهات</a>
         </div>
       </article>
       <article class="restaurant-card" data-name="el toro التورو corniche" data-cuisine="بحرية">
-        <img src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b6?auto=format&fit=crop&w=900&q=85" alt="مأكولات بحرية - صورة توضيحية">
+        <img src="https://eltoroagadir.com/assets/img/new/n05-lg.webp" alt="واجهة مطعم El Toro على كورنيش أكادير، صورة من الموقع الرسمي">
         <div class="restaurant-card-body">
-          <span class="demo-label">مطعم مدرج في الدليل</span>
+          <span class="demo-label">صورة من الموقع الرسمي</span>
           <h3>El Toro</h3>
-          <p class="restaurant-meta">📍 الواجهة البحرية، أكادير<br>🍽️ مشويات ومأكولات بحرية ومطبخ متوسطي<br>⭐ 4.4/5 · 1,637 مراجعة<br>☎️ +212 6 26 46 93 74</p>
-          <a class="restaurant-action" href="https://www.google.com/maps/search/?api=1&query=El+Toro+Agadir" target="_blank" rel="noopener">الموقع والاتجاهات</a>
+          <p class="restaurant-meta">📍 الواجهة البحرية، أكادير<br>🍽️ مشويات ومأكولات بحرية ومطبخ متوسطي<br>⭐ 4.4/5 · 1,637 مراجعة<br>☎️ <a href="tel:+212626469374">+212 6 26 46 93 74</a></p>
+          <div class="restaurant-social"><a href="https://eltoroagadir.com/" target="_blank" rel="noopener">الموقع الرسمي</a><a href="https://www.instagram.com/eltoro_agadir/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/212626469374" target="_blank" rel="noopener">WhatsApp</a></div><a class="restaurant-action" href="https://www.google.com/maps/search/?api=1&query=El+Toro+Agadir" target="_blank" rel="noopener">الموقع والاتجاهات</a>
         </div>
       </article>
     </div>
-    <p class="directory-note">تم إدراج بيانات أولية لمطاعم حقيقية من أدلة الأعمال والخرائط. الصور توضيحية وليست صوراً رسمية للمطاعم، كما يجب تأكيد الأسعار والقوائم والحسابات الاجتماعية مع كل مطعم قبل نشرها.</p>
+    <p class="directory-note">تمت إضافة روابط المواقع والحسابات التي أمكن مطابقتها مع المطاعم من مصادرها الرسمية أو أدلة موثوقة. صورة El Toro مأخوذة من موقعه الرسمي. الصور الأخرى ما زالت مؤقتة وتوضيحية إلى أن يتوفر رابط صورة رسمي واضح أو إذن باستخدامها. قد تتغير الأسعار وساعات العمل؛ يُفضّل التأكد من المطعم مباشرة.</p>
   </div>
 </section>
 
