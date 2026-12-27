@@ -148,13 +148,7 @@ for select using (status = 'published');
 
 drop policy if exists "Owners can read their businesses" on public.businesses;
 create policy "Owners can read their businesses" on public.businesses
-for select to authenticated using (
-  owner_id = auth.uid()
-  or exists (
-    select 1 from public.business_members bm
-    where bm.business_id = id and bm.user_id = auth.uid()
-  )
-);
+for select to authenticated using (owner_id = auth.uid());
 
 drop policy if exists "Authenticated users can propose businesses" on public.businesses;
 create policy "Authenticated users can propose businesses" on public.businesses
