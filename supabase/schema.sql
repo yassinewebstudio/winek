@@ -122,6 +122,30 @@ create table if not exists public.reservations (
   created_at timestamptz not null default now()
 );
 
+
+-- Keep listing approval under platform moderation control.
+create or replace function public.winek_guard_business_status()
+returns trigger
+language plpgsql
+security invoker
+set search_path = ''
+as $
+begin
+  if new.status is distinct from old.status
+     and coalesce(auth.role(), '') <> 'service_role'
+     and coalesce(auth.jwt() -> 'app_metadata' ->> 'winek_role', '') <> 'admin' then
+    raise exception 'Only Winek platform administrators can change listing publication status.';
+  end if;
+  new.updated_at = now();
+  return new;
+end;
+$;
+
+drop trigger if exists winek_business_status_guard on public.businesses;
+create trigger winek_business_status_guard
+before update on public.businesses
+for each row execute function public.winek_guard_business_status();
+
 create index if not exists businesses_city_status_idx on public.businesses(city_id, status);
 create index if not exists businesses_category_status_idx on public.businesses(category, status);
 create index if not exists menu_items_business_idx on public.menu_items(business_id, sort_order);
