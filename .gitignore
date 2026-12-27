@@ -1,0 +1,6 @@
+# Local Supabase browser configuration (contains public project details)
+supabase/config.js
+
+# Local development and operating-system files
+.DS_Store
+Thumbs.db
