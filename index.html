@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102c35">
+<meta name="description" content="Winek - اكتشف أفضل المطاعم والفنادق والتجارب السياحية في المغرب.">
+<title>Winek | اكتشف المغرب</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --dark:#102c35;
+  --dark2:#183e47;
+  --orange:#e58a50;
+  --cream:#f7f5ef;
+  --white:#ffffff;
+  --text:#18343a;
+  --muted:#7c8989;
+  --border:#e9e9e3;
+  --shadow:0 12px 35px rgba(16,44,53,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#fff;color:var(--text);
+  font-family:'Cairo',sans-serif;
+  overflow-x:hidden;
+}
+body.english,body.french{font-family:'Inter',sans-serif}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+.container{width:min(1160px,92%);margin:auto}
+
+/* Header */
+header{
+  height:78px;display:flex;align-items:center;
+  background:#fff;position:sticky;top:0;z-index:50;
+  border-bottom:1px solid #eee;
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:30px;font-weight:900;color:var(--dark);letter-spacing:-1px}
+.logo span{color:var(--orange)}
+.navlinks{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:700}
+.navlinks a:hover{color:var(--orange)}
+.navright{display:flex;align-items:center;gap:12px}
+.language{
+  border:1px solid var(--border);background:white;
+  border-radius:10px;padding:9px 12px;color:var(--dark);
+}
+.login{
+  background:var(--dark);color:white;padding:10px 19px;
+  border-radius:10px;font-weight:700;
+}
+.menu{display:none;background:none;font-size:25px;color:var(--dark)}
+
+/* Hero */
+.hero{
+  background:linear-gradient(90deg,rgba(9,34,41,.88),rgba(9,34,41,.28)),
+  url('https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=2000&q=85');
+  background-position:center;background-size:cover;
+  min-height:540px;display:flex;align-items:center;color:white;
+}
+.hero-content{max-width:720px;padding:75px 0}
+.eyebrow{
+  display:inline-block;background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.3);
+  padding:7px 15px;border-radius:30px;font-size:13px;margin-bottom:22px;
+}
+.hero h1{font-size:clamp(36px,6vw,65px);line-height:1.3;font-weight:900;margin-bottom:15px}
+.hero h1 span{color:#ffb47f}
+.hero p{font-size:17px;color:#e7eeee;line-height:2;margin-bottom:30px}
+.searchbox{
+  background:white;padding:10px;border-radius:16px;
+  display:flex;gap:10px;max-width:680px;box-shadow:var(--shadow);
+}
+.searchbox input{
+  flex:1;min-width:0;border:0;outline:0;padding:12px;
+  color:var(--dark);font-size:14px;
+}
+.searchbox button{
+  background:var(--orange);color:white;padding:13px 25px;
+  border-radius:11px;font-weight:800;
+}
+
+/* Sections */
+section{padding:75px 0}
+.section-head{
+  display:flex;justify-content:space-between;align-items:end;
+  gap:15px;margin-bottom:28px;
+}
+.section-head h2{font-size:27px;font-weight:900;color:var(--dark)}
+.section-head p{color:var(--muted);font-size:14px;margin-top:5px}
+.more{color:#c87540;font-weight:800;font-size:14px}
+
+/* Categories */
+.categories{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+}
+.category{
+  border:1px solid var(--border);border-radius:17px;
+  overflow:hidden;background:white;transition:.25s;
+  cursor:pointer;
+}
+.category:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.category img{width:100%;height:155px;object-fit:cover;display:block}
+.category-info{padding:15px}
+.category-info h3{font-size:17px;font-weight:800}
+.category-info p{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* Destination cards */
+.destinations{background:var(--cream)}
+.cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+}
+.place{
+  background:white;border-radius:18px;overflow:hidden;
+  box-shadow:0 5px 20px rgba(0,0,0,.04);
+  transition:.25s;
+}
+.place:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.place img{width:100%;height:220px;object-fit:cover;display:block}
+.place-info{padding:18px}
+.place-info h3{font-size:19px;font-weight:800;margin-bottom:7px}
+.location{color:var(--muted);font-size:13px;margin-bottom:12px}
+.tag{
+  display:inline-block;background:#fff1e8;color:#b96535;
+  padding:5px 11px;border-radius:30px;font-size:11px;font-weight:800;
+}
+.discover{
+  display:inline-block;margin-top:14px;color:var(--dark);
+  font-weight:800;font-size:13px;
+}
+
+/* Banner */
+.business-banner{
+  background:var(--dark);color:white;border-radius:24px;
+  padding:45px;display:flex;align-items:center;
+  justify-content:space-between;gap:25px;
+}
+.business-banner h2{font-size:27px;margin-bottom:10px}
+.business-banner p{color:#c5d2d3;line-height:1.9;font-size:14px}
+.business-banner button{
+  background:var(--orange);color:white;padding:14px 22px;
+  border-radius:10px;font-weight:800;white-space:nowrap;
+}
+
+/* Footer */
+footer{background:#0b2229;color:white;padding:45px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+footer .logo{color:white}
+footer p{color:#aebfc0;font-size:13px;line-height:2;margin-top:12px}
+footer h3{margin-bottom:15px;font-size:16px}
+footer a{display:block;color:#bdc9c9;font-size:13px;margin:10px 0}
+.copyright{border-top:1px solid #294149;margin-top:30px;padding-top:18px;text-align:center;color:#9badaf;font-size:12px}
+
+/* Responsive */
+@media(max-width:800px){
+  .navlinks{display:none}
+  .menu{display:block}
+  .login{display:none}
+  .hero{min-height:520px}
+  .hero-content{padding:60px 0}
+  .categories{grid-template-columns:repeat(2,1fr);gap:12px}
+  .category img{height:125px}
+  .cards{grid-template-columns:repeat(2,1fr);gap:13px}
+  .place img{height:155px}
+  .place-info{padding:12px}
+  .place-info h3{font-size:16px}
+  .business-banner{padding:28px;flex-direction:column;align-items:flex-start}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  header{height:68px}
+  .logo{font-size:25px}
+  .language{padding:7px;font-size:12px}
+  .hero h1{font-size:37px}
+  .hero p{font-size:14px}
+  .searchbox{flex-wrap:wrap}
+  .searchbox input{flex-basis:100%}
+  .searchbox button{width:100%}
+  section{padding:52px 0}
+  .section-head h2{font-size:21px}
+  .cards{grid-template-columns:1fr}
+  .place img{height:210px}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">Winek<span>.</span></a>
+
+    <nav class="navlinks">
+      <a href="#home" data-i18n="home">الرئيسية</a>
+      <a href="#categories" data-i18n="categories">اكتشف</a>
+      <a href="#places" data-i18n="places">أماكن مميزة</a>
+      <a href="#business" data-i18n="business">أصحاب الأنشطة</a>
+    </nav>
+
+    <div class="navright">
+      <select class="language" id="language" aria-label="Language">
+        <option value="auto">🌐 Auto</option>
+        <option value="ar">العربية</option>
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+      </select>
+      <button class="login" data-i18n="login">تسجيل الدخول</button>
+      <button class="menu" onclick="document.querySelector('.navlinks').style.display='flex'">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow" data-i18n="eyebrow">بوابتك لاكتشاف المغرب</span>
+      <h1 data-i18n="heroTitle">فين تمشي؟ <span>اكتشف المغرب</span></h1>
+      <p data-i18n="heroText">اكتشف مطاعم رائعة، فنادق مميزة وتجارب لا تُنسى. رحلتك القادمة تبدأ من هنا.</p>
+
+      <form class="searchbox" id="searchForm">
+        <input id="searchInput" type="search" placeholder="ابحث عن مدينة أو مطعم أو فندق..." data-i18n-placeholder="searchPlaceholder">
+        <button type="submit" data-i18n="search">اكتشف الآن</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="categories">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 data-i18n="categoriesTitle">اكتشف حسب الفئة</h2>
+        <p data-i18n="categoriesText">اختر نوع التجربة التي تبحث عنها</p>
+      </div>
+      <a class="more" href="#places" data-i18n="viewAll">عرض الكل ←</a>
+    </div>
+
+    <div class="categories">
+      <article class="category" data-category="restaurant">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" alt="مطاعم">
+        <div class="category-info"><h3 data-i18n="restaurants">المطاعم</h3><p data-i18n="restaurantsText">اكتشف نكهات مميزة</p></div>
+      </article>
+      <article class="category" data-category="hotel">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80" alt="فنادق">
+        <div class="category-info"><h3 data-i18n="hotels">الفنادق</h3><p data-i18n="hotelsText">إقامة تناسب رحلتك</p></div>
+      </article>
+      <article class="category" data-category="activity">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="أنشطة">
+        <div class="category-info"><h3 data-i18n="activities">الأنشطة</h3><p data-i18n="activitiesText">عش تجارب جديدة</p></div>
+      </article>
+      <article class="category" data-category="destination">
+        <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=700&q=80" alt="أماكن سياحية">
+        <div class="category-info"><h3 data-i18n="destinations">أماكن سياحية</h3><p data-i18n="destinationsText">اكتشف جمال المغرب</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="destinations" id="places">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 data-i18n="featuredTitle">اكتشف المغرب</h2>
+        <p data-i18n="featuredText">مدن وتجارب تستحق الزيارة</p>
+      </div>
+    </div>
+
+    <div class="cards" id="placeCards">
+      <article class="place" data-type="destination" data-search="agadir أكادير">
+        <img src="https://images.unsplash.com/photo-1577147443647-81856d5159c9?auto=format&fit=crop&w=900&q=85" alt="أكادير">
+        <div class="place-info">
+          <span class="tag" data-i18n="city">مدينة</span>
+          <h3 data-i18n="agadir">أكادير</h3>
+          <p class="location" data-i18n="agadirText">الشاطئ، المطاعم والطبيعة</p>
+          <a class="discover" href="#business" data-i18n="discover">اكتشف المدينة ←</a>
+        </div>
+      </article>
+
+      <article class="place" data-type="destination" data-search="marrakech مراكش">
+        <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=900&q=85" alt="مراكش">
+        <div class="place-info">
+          <span class="tag" data-i18n="city">مدينة</span>
+          <h3 data-i18n="marrakech">مراكش</h3>
+          <p class="location" data-i18n="marrakechText">التاريخ والأسواق والرياض</p>
+          <a class="discover" href="#business" data-i18n="discover">اكتشف المدينة ←</a>
+        </div>
+      </article>
+
+      <article class="place" data-type="destination" data-search="essaouira الصويرة">
+        <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=85" alt="الصويرة">
+        <div class="place-info">
+          <span class="tag" data-i18n="city">مدينة</span>
+          <h3 data-i18n="essaouira">الصويرة</h3>
+          <p class="location" data-i18n="essaouiraText">البحر والأزقة الساحرة</p>
+          <a class="discover" href="#business" data-i18n="discover">اكتشف المدينة ←</a>
+        </div>
+      </article>
+    </div>
+    <p id="noResults" style="display:none;text-align:center;padding:25px;color:#777" data-i18n="noResults">لم نعثر على نتائج مطابقة.</p>
+  </div>
+</section>
+
+<section id="business">
+  <div class="container">
+    <div class="business-banner">
+      <div>
+        <h2 data-i18n="businessTitle">هل تملك مطعماً أو فندقاً؟</h2>
+        <p data-i18n="businessText">اعرض نشاطك أمام الزوار، أضف صورك وخدماتك، واجعل المزيد من الناس يكتشفونك.</p>
+      </div>
+      <button onclick="alert(currentLang==='ar'?'سيتم تفعيل تسجيل الأنشطة في المرحلة القادمة.':'Business registration will be available in a future version.')" data-i18n="join">أضف نشاطك إلى Winek</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#">Winek<span>.</span></a>
+        <p data-i18n="footerText">منصتك لاكتشاف أجمل الأماكن والتجارب في المغرب.</p>
+      </div>
+      <div>
+        <h3 data-i18n="quickLinks">روابط سريعة</h3>
+        <a href="#home" data-i18n="home">الرئيسية</a>
+        <a href="#categories" data-i18n="categories">اكتشف</a>
+        <a href="#places" data-i18n="places">أماكن مميزة</a>
+      </div>
+      <div>
+        <h3 data-i18n="contact">تواصل معنا</h3>
+        <a href="#business" data-i18n="business">أصحاب الأنشطة</a>
+        <a href="#home" data-i18n="about">عن Winek</a>
+      </div>
+    </div>
+    <div class="copyright" data-i18n="copyright">© 2026 Winek. جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
+<script>
+const translations = {
+ar:{
+home:"الرئيسية",categories:"اكتشف",places:"أماكن مميزة",business:"أصحاب الأنشطة",
+login:"تسجيل الدخول",eyebrow:"بوابتك لاكتشاف المغرب",
+heroTitle:'فين تمشي؟ <span>اكتشف المغرب</span>',
+heroText:"اكتشف مطاعم رائعة، فنادق مميزة وتجارب لا تُنسى. رحلتك القادمة تبدأ من هنا.",
+searchPlaceholder:"ابحث عن مدينة أو مطعم أو فندق...",search:"اكتشف الآن",
+categoriesTitle:"اكتشف حسب الفئة",categoriesText:"اختر نوع التجربة التي تبحث عنها",
+viewAll:"عرض الكل ←",restaurants:"المطاعم",restaurantsText:"اكتشف نكهات مميزة",
+hotels:"الفنادق",hotelsText:"إقامة تناسب رحلتك",activities:"الأنشطة",
+activitiesText:"عش تجارب جديدة",destinations:"أماكن سياحية",
+destinationsText:"اكتشف جمال المغرب",featuredTitle:"اكتشف المغرب",
+featuredText:"مدن وتجارب تستحق الزيارة",city:"مدينة",agadir:"أكادير",
+agadirText:"الشاطئ، المطاعم والطبيعة",marrakech:"مراكش",
+marrakechText:"التاريخ والأسواق والرياض",essaouira:"الصويرة",
+essaouiraText:"البحر والأزقة الساحرة",discover:"اكتشف المدينة ←",
+noResults:"لم نعثر على نتائج مطابقة.",businessTitle:"هل تملك مطعماً أو فندقاً؟",
+businessText:"اعرض نشاطك أمام الزوار، أضف صورك وخدماتك، واجعل المزيد من الناس يكتشفونك.",
+join:"أضف نشاطك إلى Winek",footerText:"منصتك لاكتشاف أجمل الأماكن والتجارب في المغرب.",
+quickLinks:"روابط سريعة",contact:"تواصل معنا",about:"عن Winek",
+copyright:"© 2026 Winek. جميع الحقوق محفوظة."
+},
+fr:{
+home:"Accueil",categories:"Découvrir",places:"Lieux à découvrir",business:"Professionnels",
+login:"Connexion",eyebrow:"Votre porte d'entrée vers le Maroc",
+heroTitle:'Où aller ? <span>Découvrez le Maroc</span>',
+heroText:"Découvrez des restaurants, des hôtels et des expériences inoubliables. Votre prochain voyage commence ici.",
+searchPlaceholder:"Ville, restaurant ou hôtel...",search:"Rechercher",
+categoriesTitle:"Explorer par catégorie",categoriesText:"Choisissez votre prochaine expérience",
+viewAll:"Tout voir ←",restaurants:"Restaurants",restaurantsText:"Découvrez de nouvelles saveurs",
+hotels:"Hôtels",hotelsText:"Un séjour qui vous ressemble",activities:"Activités",
+activitiesText:"Vivez de nouvelles expériences",destinations:"Destinations",
+destinationsText:"Découvrez la beauté du Maroc",featuredTitle:"Découvrez le Maroc",
+featuredText:"Des villes et des expériences à visiter",city:"Ville",agadir:"Agadir",
+agadirText:"Plage, restaurants et nature",marrakech:"Marrakech",
+marrakechText:"Histoire, marchés et riads",essaouira:"Essaouira",
+essaouiraText:"Mer et ruelles charmantes",discover:"Découvrir la ville ←",
+noResults:"Aucun résultat trouvé.",businessTitle:"Vous possédez un restaurant ou un hôtel ?",
+businessText:"Présentez votre établissement, ajoutez vos photos et services et faites-vous découvrir.",
+join:"Ajouter votre établissement",footerText:"Votre plateforme pour découvrir les plus beaux lieux du Maroc.",
+quickLinks:"Liens rapides",contact:"Contact",about:"À propos de Winek",
+copyright:"© 2026 Winek. Tous droits réservés."
+},
+en:{
+home:"Home",categories:"Explore",places:"Featured places",business:"For businesses",
+login:"Sign in",eyebrow:"Your gateway to discovering Morocco",
+heroTitle:'Where to go? <span>Discover Morocco</span>',
+heroText:"Discover amazing restaurants, special hotels and unforgettable experiences. Your next journey starts here.",
+searchPlaceholder:"Search for a city, restaurant or hotel...",search:"Explore now",
+categoriesTitle:"Explore by category",categoriesText:"Choose the experience you're looking for",
+viewAll:"View all ←",restaurants:"Restaurants",restaurantsText:"Discover new flavors",
+hotels:"Hotels",hotelsText:"Find your perfect stay",activities:"Activities",
+activitiesText:"Experience something new",destinations:"Destinations",
+destinationsText:"Discover the beauty of Morocco",featuredTitle:"Discover Morocco",
+featuredText:"Cities and experiences worth visiting",city:"City",agadir:"Agadir",
+agadirText:"Beaches, restaurants and nature",marrakech:"Marrakech",
+marrakechText:"History, markets and riads",essaouira:"Essaouira",
+essaouiraText:"The sea and charming streets",discover:"Explore city ←",
+noResults:"No matching results found.",businessTitle:"Own a restaurant or hotel?",
+businessText:"Showcase your business, add photos and services, and help more visitors discover you.",
+join:"List your business on Winek",footerText:"Your platform to discover the best places and experiences in Morocco.",
+quickLinks:"Quick links",contact:"Contact",about:"About Winek",
+copyright:"© 2026 Winek. All rights reserved."
+}
+};
+
+let currentLang = "ar";
+
+function applyLanguage(lang){
+  currentLang = lang;
+  const t = translations[lang] || translations.en;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.body.className = lang === "en" ? "english" : lang === "fr" ? "french" : "";
+
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key = el.dataset.i18n;
+    if(t[key]) el.innerHTML = t[key];
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+    const key = el.dataset.i18nPlaceholder;
+    if(t[key]) el.placeholder = t[key];
+  });
+}
+
+function detectLanguage(){
+  const saved = localStorage.getItem("winek-language");
+  if(saved && translations[saved]) return saved;
+  const phoneLang = (navigator.language || "en").toLowerCase();
+  if(phoneLang.startsWith("ar")) return "ar";
+  if(phoneLang.startsWith("fr")) return "fr";
+  return "en";
+}
+
+const languageSelect = document.getElementById("language");
+const initialLang = detectLanguage();
+languageSelect.value = localStorage.getItem("winek-language") || "auto";
+applyLanguage(initialLang);
+
+languageSelect.addEventListener("change",()=>{
+  const selected = languageSelect.value;
+  if(selected === "auto"){
+    localStorage.removeItem("winek-language");
+    applyLanguage(detectLanguage());
+  }else{
+    localStorage.setItem("winek-language",selected);
+    applyLanguage(selected);
+  }
+});
+
+document.getElementById("searchForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const cards = document.querySelectorAll("#placeCards .place");
+  let found = 0;
+  cards.forEach(card=>{
+    const match = !query || card.dataset.search.toLowerCase().includes(query);
+    card.style.display = match ? "" : "none";
+    if(match) found++;
+  });
+  document.getElementById("noResults").style.display = found ? "none" : "block";
+  document.getElementById("places").scrollIntoView({behavior:"smooth"});
+});
+
+document.querySelectorAll(".category").forEach(category=>{
+  category.addEventListener("click",()=>{
+    const type = category.dataset.category;
+    const cards = document.querySelectorAll("#placeCards .place");
+    cards.forEach(card=>{
+      card.style.display = type === "destination" ? "" : "none";
+    });
+    document.getElementById("noResults").style.display =
+      type === "destination" ? "none" : "block";
+    document.getElementById("places").scrollIntoView({behavior:"smooth"});
+  });
+});
+</script>
+</body>
+</html>
