@@ -189,6 +189,23 @@ footer a{display:block;color:#bdc9c9;font-size:13px;margin:10px 0}
   .place img{height:210px}
   .footer-grid{grid-template-columns:1fr}
 }
+
+/* Winek restaurant directory */
+.restaurant-directory{background:#fff}
+.restaurant-tools{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin:22px 0}
+.restaurant-tools input,.restaurant-tools select{width:100%;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--dark);outline-color:var(--orange)}
+.restaurant-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.restaurant-card{border:1px solid var(--border);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 5px 20px rgba(0,0,0,.04)}
+.restaurant-card img{width:100%;height:190px;object-fit:cover;display:block}
+.restaurant-card-body{padding:17px}
+.restaurant-card h3{font-size:18px;color:var(--dark);margin:7px 0}
+.restaurant-meta{font-size:13px;color:var(--muted);line-height:1.9}
+.demo-label{display:inline-block;background:#fff1e8;color:#a9582d;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:800}
+.restaurant-action{margin-top:13px;background:var(--dark);color:#fff;border-radius:10px;padding:10px 14px;font-weight:700;width:100%}
+.directory-note{font-size:12px;color:var(--muted);margin-top:15px;line-height:1.8}
+@media(max-width:800px){.restaurant-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.restaurant-tools{grid-template-columns:1fr}.restaurant-grid{grid-template-columns:1fr}.restaurant-card img{height:210px}}
+
 </style>
 </head>
 
@@ -262,6 +279,58 @@ footer a{display:block;color:#bdc9c9;font-size:13px;margin:10px 0}
         <div class="category-info"><h3 data-i18n="destinations">أماكن سياحية</h3><p data-i18n="destinationsText">اكتشف جمال المغرب</p></div>
       </article>
     </div>
+  </div>
+</section>
+
+
+<section class="restaurant-directory" id="restaurants">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>مطاعم أكادير</h2>
+        <p>اكتشف المطاعم حسب الاسم أو نوع المأكولات</p>
+      </div>
+      <span class="more">دليل Winek</span>
+    </div>
+    <div class="restaurant-tools">
+      <input id="restaurantSearch" type="search" placeholder="ابحث عن مطعم أو منطقة...">
+      <select id="restaurantCuisine" aria-label="نوع المأكولات">
+        <option value="">كل أنواع المأكولات</option>
+        <option value="مغربية">مغربية</option>
+        <option value="إيطالية">إيطالية</option>
+        <option value="وجبات سريعة">وجبات سريعة</option>
+      </select>
+    </div>
+    <div class="restaurant-grid" id="restaurantGrid">
+      <article class="restaurant-card" data-name="نموذج مطعم مغربي أكادير وسط المدينة" data-cuisine="مغربية">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85" alt="أطباق مغربية">
+        <div class="restaurant-card-body">
+          <span class="demo-label">نموذج تجريبي</span>
+          <h3>مطعم مغربي</h3>
+          <p class="restaurant-meta">📍 أكادير · وسط المدينة<br>🍽️ مأكولات مغربية<br>💬 التقييمات ستظهر بعد إطلاق حسابات الزوار</p>
+          <button class="restaurant-action" type="button" onclick="alert('هذه بطاقة تجريبية. ستُضاف بيانات المطعم الحقيقية بعد موافقة صاحبه.')">عرض التفاصيل</button>
+        </div>
+      </article>
+      <article class="restaurant-card" data-name="نموذج مطعم إيطالي أكادير" data-cuisine="إيطالية">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=85" alt="مطعم إيطالي">
+        <div class="restaurant-card-body">
+          <span class="demo-label">نموذج تجريبي</span>
+          <h3>مطعم إيطالي</h3>
+          <p class="restaurant-meta">📍 أكادير<br>🍽️ بيتزا ومعكرونة<br>💬 التقييمات ستظهر بعد إطلاق حسابات الزوار</p>
+          <button class="restaurant-action" type="button" onclick="alert('هذه بطاقة تجريبية. ستُضاف بيانات المطعم الحقيقية بعد موافقة صاحبه.')">عرض التفاصيل</button>
+        </div>
+      </article>
+      <article class="restaurant-card" data-name="نموذج وجبات سريعة أكادير" data-cuisine="وجبات سريعة">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85" alt="وجبات سريعة">
+        <div class="restaurant-card-body">
+          <span class="demo-label">نموذج تجريبي</span>
+          <h3>وجبات سريعة</h3>
+          <p class="restaurant-meta">📍 أكادير<br>🍽️ برغر ووجبات سريعة<br>💬 التقييمات ستظهر بعد إطلاق حسابات الزوار</p>
+          <button class="restaurant-action" type="button" onclick="alert('هذه بطاقة تجريبية. ستُضاف بيانات المطعم الحقيقية بعد موافقة صاحبه.')">عرض التفاصيل</button>
+        </div>
+      </article>
+    </div>
+    <p class="directory-note">هذه أمثلة توضيحية للتصميم وليست أسماء مطاعم حقيقية أو تقييمات منشورة. ستُستبدل ببيانات موثوقة بعد التواصل مع أصحاب المطاعم.</p>
   </div>
 </section>
 
@@ -482,6 +551,21 @@ document.querySelectorAll(".category").forEach(category=>{
     document.getElementById("places").scrollIntoView({behavior:"smooth"});
   });
 });
+
+const restaurantSearch = document.getElementById("restaurantSearch");
+const restaurantCuisine = document.getElementById("restaurantCuisine");
+function filterRestaurants(){
+  const q = (restaurantSearch.value || "").trim().toLowerCase();
+  const cuisine = restaurantCuisine.value;
+  document.querySelectorAll("#restaurantGrid .restaurant-card").forEach(card=>{
+    const nameMatch = card.dataset.name.toLowerCase().includes(q);
+    const cuisineMatch = !cuisine || card.dataset.cuisine === cuisine;
+    card.style.display = nameMatch && cuisineMatch ? "" : "none";
+  });
+}
+restaurantSearch.addEventListener("input",filterRestaurants);
+restaurantCuisine.addEventListener("change",filterRestaurants);
+
 </script>
 </body>
 </html>
