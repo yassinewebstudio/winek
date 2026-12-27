@@ -5,7 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102c35">
-<meta name="description" content="Winek - اكتشف أفضل المطاعم والفنادق والتجارب السياحية في المغرب.">
+<meta name="description" content="Winek - دليل لاكتشاف المطاعم والأماكن والتجارب السياحية في المغرب. ابدأ من أكادير واكتشف تفاصيل الأطباق والأسعار والمواقع.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://winek-maroc.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Winek">
+<meta property="og:title" content="Winek | اكتشف المغرب">
+<meta property="og:description" content="اكتشف المطاعم والأماكن والتجارب السياحية في المغرب.">
+<meta property="og:url" content="https://winek-maroc.netlify.app/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1200&q=85">
+<meta name="twitter:card" content="summary_large_image">
 <title>Winek | اكتشف المغرب</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -303,7 +312,7 @@ footer a{display:block;color:#bdc9c9;font-size:13px;margin:10px 0}
         <option value="fr">Français</option>
         <option value="en">English</option>
       </select>
-      <button class="login" data-i18n="login">تسجيل الدخول</button>
+      <a class="login" href="#business" data-i18n="join">أضف نشاطك إلى Winek</a>
       <button class="menu" onclick="document.querySelector('.navlinks').style.display='flex'">☰</button>
     </div>
   </div>
@@ -618,6 +627,14 @@ document.getElementById("searchForm").addEventListener("submit",e=>{
     .some(card=>card.style.display !== "none");
   (restaurantsFound ? document.getElementById("restaurants") : document.getElementById("places"))
     .scrollIntoView({behavior:"smooth"});
+});
+
+document.querySelectorAll(".navlinks a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    if(window.matchMedia("(max-width: 800px)").matches){
+      document.querySelector(".navlinks").style.display = "none";
+    }
+  });
 });
 
 document.querySelectorAll(".category").forEach(category=>{
