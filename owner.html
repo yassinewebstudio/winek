@@ -44,7 +44,7 @@ button:disabled{opacity:.55;cursor:wait}.wide{width:100%;margin-top:14px}
 <div class="grid">
 <div><label for="businessName">اسم النشاط *</label><input id="businessName" required maxlength="120" placeholder="مثلاً: مطعم ..."></div>
 <div><label for="category">نوع النشاط *</label><select id="category" required><option value="">اختر الفئة</option><option value="restaurant">مطعم</option><option value="hotel">فندق أو إقامة</option><option value="activity">نشاط أو تجربة</option><option value="attraction">مكان سياحي</option></select></div>
-<div><label for="city">المدينة *</label><select id="city" required><option value="agadir">أكادير</option><option value="marrakech">مراكش</option><option value="essaouira">الصويرة</option><option value="casablanca">الدار البيضاء</option><option value="rabat">الرباط</option><option value="tangier">طنجة</option><option value="fes">فاس</option><option value="other">مدينة أخرى / غير متوفرة</option></select></div>
+<div><label for="city">المدينة *</label><select id="city" required><option value="agadir">أكادير</option></select><p class="note">التسجيل متاح حالياً لأكادير فقط إلى أن تُضاف بقية المدن إلى قاعدة البيانات.</p></div>
 <div><label for="address">العنوان</label><input id="address" maxlength="240" placeholder="الحي والشارع"></div>
 <div><label for="phone">رقم الهاتف</label><input id="phone" type="tel" maxlength="40" placeholder="+212 ..."></div>
 <div><label for="website">الموقع الإلكتروني</label><input id="website" type="url" maxlength="300" placeholder="https://..."></div>
@@ -66,7 +66,7 @@ function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;",
 if(!supabaseReady){message("authStatus","إعداد الاتصال بقاعدة البيانات غير مكتمل. تواصل مع فريق Winek.",true)}
 else{
  const {data:{session}}=await supabase.auth.getSession();showSession(session?.user||null);
- supabase.auth.onAuthStateChange((_event,next)=>showSession(next?.user||null));
+ supabase.auth.onAuthStateChange((_event,next)=>queueMicrotask(()=>showSession(next?.user||null)));
 }
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginButton").disabled=true;try{await signInWithEmail($("email").value);message("authStatus","تم إرسال رابط الدخول. افتح بريدك الإلكتروني واضغط الرابط، ثم ارجع إلى هذه الصفحة.");}catch(err){message("authStatus",err.message,true)}finally{$("loginButton").disabled=false}});
 $("proposalForm").addEventListener("submit",async e=>{e.preventDefault();$("submitButton").disabled=true;try{const city=$("city").value;if(city==="other")throw new Error("يرجى اختيار مدينة متاحة حالياً. سنضيف بقية المدن تدريجياً.");const row=await submitBusinessProposal({name:$("businessName").value,category:$("category").value,citySlug:city,address:$("address").value,phone:$("phone").value,website:$("website").value});message("proposalStatus","وصل طلبك بنجاح. رقم الطلب: "+row.id+" — الحالة: قيد المراجعة.");$("proposalForm").reset();await loadMine()}catch(err){message("proposalStatus",err.message,true)}finally{$("submitButton").disabled=false}});
