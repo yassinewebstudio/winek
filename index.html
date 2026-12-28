@@ -290,6 +290,7 @@ footer a{display:block;color:#bdc9c9;font-size:13px;margin:10px 0}
 .restaurant-trust{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:7px 0 10px;color:#647578;font-size:11px;font-weight:800}
 .restaurant-trust span:first-child{color:#a35e31}
 </style>
+<script src="./supabase/config.js"></script>
 </head>
 
 <body>
@@ -763,5 +764,109 @@ function closeRestaurantDetail(){restaurantModal.classList.remove("open");restau
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeRestaurantDetail()});
 
 </script>
+
+<script type="module">
+import { supabaseReady, getPublishedBusinesses, getBusinessMenu, getBusinessPhotos } from "./supabase/client.js";
+
+const dbStatus = document.createElement("p");
+dbStatus.className = "directory-note";
+dbStatus.id = "winekDatabaseStatus";
+dbStatus.style.cssText = "text-align:center;margin:10px auto;display:none";
+const restaurantGrid = document.getElementById("restaurantGrid");
+if (restaurantGrid) restaurantGrid.parentElement.insertBefore(dbStatus, restaurantGrid);
+
+function winekEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function winekMapUrl(business) {
+  if (Number.isFinite(Number(business.latitude)) && Number.isFinite(Number(business.longitude))) {
+    return "https://www.google.com/maps?q=" + encodeURIComponent(business.latitude + "," + business.longitude);
+  }
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([business.name,business.address].filter(Boolean).join(" "));
+}
+
+async function showWinekBusiness(business) {
+  const modal = document.getElementById("restaurantModal");
+  const content = document.getElementById("modalContent");
+  if (!modal || !content) return;
+  content.innerHTML = '<p class="modal-copy">جارٍ تحميل تفاصيل النشاط...</p>';
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+
+  let photos = [], menu = [];
+  try {
+    [photos, menu] = await Promise.all([
+      getBusinessPhotos(business.id),
+      getBusinessMenu(business.id)
+    ]);
+  } catch (error) {
+    console.error("Winek listing details:", error);
+  }
+
+  const photoUrls = [...new Set([business.cover_image_url, ...photos.map(p => p.image_url)].filter(Boolean))];
+  const gallery = photoUrls.length
+    ? '<div class="modal-gallery">' + photoUrls.map((url,i) => '<a href="' + winekEscape(url) + '" target="_blank" rel="noopener"><img src="' + winekEscape(url) + '" alt="' + winekEscape(business.name) + ' — صورة ' + (i+1) + '" loading="lazy"></a>').join("") + '</div>'
+    : '<p class="modal-copy">لم تُضف صور لهذا النشاط بعد.</p>';
+  const menuHtml = menu.length
+    ? '<div class="modal-section"><h4>قائمة الأطباق</h4><div class="menu-items">' + menu.map(item => '<div class="menu-item"><span class="menu-item-name">' + winekEscape(item.name_ar || item.name_fr || item.name_en) + '</span><span class="menu-price ' + (item.price == null ? 'unknown' : '') + '">' + (item.price == null ? 'السعر عند الطلب' : winekEscape(item.price) + ' ' + winekEscape(item.currency || 'MAD')) + '</span></div>').join("") + '</div></div>'
+    : '<p class="modal-copy">لم تُضف قائمة رقمية لهذا النشاط بعد.</p>';
+  const phone = business.phone ? '<a href="tel:' + winekEscape(business.phone.replace(/[^+0-9]/g,"")) + '">اتصل بالنشاط</a>' : "";
+  const website = business.website ? '<a href="' + winekEscape(business.website) + '" target="_blank" rel="noopener">الموقع الرسمي</a>' : "";
+
+  content.innerHTML =
+    '<div class="modal-kicker">WINEK • دليل الأنشطة</div>' +
+    '<h2 class="modal-title" id="modalTitle">' + winekEscape(business.name) + '</h2>' +
+    gallery +
+    '<p class="modal-copy">' + winekEscape(business.description_ar || business.description_fr || business.description_en || "تفاصيل هذا النشاط على Winek.") + '</p>' +
+    menuHtml +
+    '<div class="modal-section"><h4>العنوان والتواصل</h4><p class="modal-copy">' + winekEscape(business.address || "العنوان غير متوفر") + '</p><div class="modal-links"><a href="' + winekEscape(winekMapUrl(business)) + '" target="_blank" rel="noopener">افتح الخريطة</a>' + phone + website + '</div></div>';
+}
+
+function renderWinekBusiness(business) {
+  const card = document.createElement("article");
+  card.className = "restaurant-card";
+  card.dataset.name = [business.name,business.name_ar,business.name_fr,business.name_en,business.address].filter(Boolean).join(" ").toLowerCase();
+  card.dataset.cuisine = (business.cuisine || []).join(" ").toLowerCase();
+  const image = business.cover_image_url
+    ? '<img src="' + winekEscape(business.cover_image_url) + '" alt="' + winekEscape(business.name) + '" loading="lazy">'
+    : '<div class="restaurant-photo-placeholder" aria-label="لا توجد صورة متاحة">Winek</div>';
+  card.innerHTML =
+    '<div class="restaurant-photo">' + image + '</div>' +
+    '<div class="restaurant-card-body">' +
+    '<div class="card-kicker">نشاط منشور على Winek</div>' +
+    '<h3>' + winekEscape(business.name) + '</h3>' +
+    '<p class="restaurant-meta">📍 ' + winekEscape(business.address || "العنوان غير متوفر") + '</p>' +
+    '<button class="restaurant-action winek-db-detail">اكتشف التفاصيل</button>' +
+    '</div>';
+  card.querySelector(".winek-db-detail").addEventListener("click", () => showWinekBusiness(business));
+  return card;
+}
+
+async function loadWinekDirectory() {
+  if (!supabaseReady || !restaurantGrid) return;
+  try {
+    const listings = await getPublishedBusinesses({ category: "restaurant", limit: 100 });
+    if (listings.length) {
+      restaurantGrid.replaceChildren(...listings.map(renderWinekBusiness));
+      dbStatus.textContent = "يتم عرض المطاعم المنشورة من قاعدة بيانات Winek.";
+      dbStatus.style.display = "block";
+      if (typeof filterRestaurants === "function") filterRestaurants();
+    } else {
+      dbStatus.textContent = "قاعدة بيانات Winek متصلة. ستظهر هنا الأنشطة بعد مراجعتها ونشرها.";
+      dbStatus.style.display = "block";
+    }
+  } catch (error) {
+    console.error("Winek database connection:", error);
+    dbStatus.textContent = "تعذر تحميل بيانات قاعدة البيانات حالياً؛ نعرض الدليل المتاح دون تغيير.";
+    dbStatus.style.display = "block";
+  }
+}
+loadWinekDirectory();
+</script>
+
 </body>
 </html>
