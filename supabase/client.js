@@ -139,3 +139,55 @@ export async function signOut() {
   const { error } = await db.auth.signOut();
   if (error) throw error;
 }
+
+export async function getMyBusinessProposals() {
+  const db = requireClient();
+  const { data: authData, error: authError } = await db.auth.getUser();
+  if (authError) throw authError;
+  if (!authData.user) throw new Error("سجّل الدخول أولاً.");
+  const { data, error } = await db
+    .from("businesses")
+    .select("id,name,category,status,created_at,city_id")
+    .eq("owner_id", authData.user.id)
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data || [];
+}
+
+export async function submitBusinessProposal(input) {
+  const db = requireClient();
+  const { data: authData, error: authError } = await db.auth.getUser();
+  if (authError) throw authError;
+  if (!authData.user) throw new Error("سجّل الدخول أولاً لإرسال نشاطك.");
+
+  const name = String(input.name || "").trim();
+  const category = String(input.category || "").trim();
+  const citySlug = String(input.citySlug || "").trim().toLowerCase();
+  const address = String(input.address || "").trim();
+  const phone = String(input.phone || "").trim();
+  const website = String(input.website || "").trim();
+  if (name.length < 2 || !["restaurant","hotel","activity","attraction"].includes(category) || !citySlug) {
+    throw new Error("يرجى إدخال اسم النشاط واختيار الفئة والمدينة.");
+  }
+  let cityId = null;
+  const { data: city, error: cityError } = await db
+    .from("cities").select("id").eq("slug", citySlug).maybeSingle();
+  if (cityError) throw cityError;
+  if (city) cityId = city.id;
+
+  const { data, error } = await db.from("businesses").insert({
+    owner_id: authData.user.id,
+    city_id: cityId,
+    slug: "pending-" + crypto.randomUUID(),
+    category,
+    name,
+    name_ar: name,
+    address: address || null,
+    phone: phone || null,
+    website: website || null,
+    status: "pending"
+  }).select("id,name,category,status,created_at").single();
+  if (error) throw error;
+  return data;
+}
+
