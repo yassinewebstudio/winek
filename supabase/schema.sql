@@ -129,7 +129,7 @@ returns trigger
 language plpgsql
 security invoker
 set search_path = ''
-as $
+as $$
 begin
   if new.status is distinct from old.status
      and coalesce(auth.role(), '') <> 'service_role'
@@ -139,7 +139,7 @@ begin
   new.updated_at = now();
   return new;
 end;
-$;
+$$;
 
 drop trigger if exists winek_business_status_guard on public.businesses;
 create trigger winek_business_status_guard
