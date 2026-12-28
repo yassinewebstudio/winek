@@ -629,10 +629,23 @@ document.getElementById("searchForm").addEventListener("submit",e=>{
     if(match) placesFound++;
   });
   document.getElementById("noResults").style.display = placesFound ? "none" : "block";
+  let extraMatchSection = null;
+  document.querySelectorAll(".winek-extra-directory").forEach(section=>{
+    let found = 0;
+    section.querySelectorAll(".restaurant-card").forEach(card=>{
+      const haystack = ((card.dataset.name || "") + " " + card.textContent).toLowerCase();
+      const match = !query || haystack.includes(query);
+      card.style.display = match ? "" : "none";
+      if(match) found++;
+    });
+    if(found && !extraMatchSection) extraMatchSection = section;
+  });
   const restaurantsFound = [...document.querySelectorAll("#restaurantGrid .restaurant-card")]
     .some(card=>card.style.display !== "none");
-  (restaurantsFound ? document.getElementById("restaurants") : document.getElementById("places"))
-    .scrollIntoView({behavior:"smooth"});
+  const destinationFound = [...placeCards].some(card=>card.style.display !== "none");
+  const target = restaurantsFound ? document.getElementById("restaurants")
+    : extraMatchSection || (destinationFound ? document.getElementById("places") : document.getElementById("restaurants"));
+  target.scrollIntoView({behavior:"smooth"});
 });
 
 document.querySelectorAll(".navlinks a").forEach(link=>{
