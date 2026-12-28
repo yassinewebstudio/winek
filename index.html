@@ -289,6 +289,10 @@ footer a{display:block;color:#bdc9c9;font-size:13px;margin:10px 0}
 
 .restaurant-trust{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:7px 0 10px;color:#647578;font-size:11px;font-weight:800}
 .restaurant-trust span:first-child{color:#a35e31}
+.winek-extra-directory{background:#fbfaf6}
+.winek-extra-directory .restaurant-grid:empty{display:none}
+.winek-extra-directory .restaurant-card{min-height:100%}
+#winekHotels,#winekActivities{scroll-margin-top:88px}
 </style>
 <script src="./supabase/config.js"></script>
 </head>
@@ -657,9 +661,12 @@ document.querySelectorAll(".category").forEach(category=>{
       document.getElementById("places").scrollIntoView({behavior:"smooth"});
       return;
     }
-    notice.textContent = type === "hotel"
-      ? "قسم الفنادق قيد الإعداد، ولن نعرض أماكن قبل التحقق من بياناتها."
-      : "قسم الأنشطة والتجارب قيد الإعداد، وستضاف الخيارات بعد التحقق من معلوماتها.";
+    const section = document.getElementById(type === "hotel" ? "winekHotels" : "winekActivities");
+    if(section){
+      section.scrollIntoView({behavior:"smooth",block:"start"});
+      return;
+    }
+    notice.textContent = "يجري تجهيز هذا القسم.";
     notice.style.display = "block";
     notice.scrollIntoView({behavior:"smooth",block:"center"});
   });
@@ -881,7 +888,32 @@ async function loadWinekDirectory() {
     dbStatus.style.display = "block";
   }
 }
+async function loadAdditionalCategory(category, sectionId, title, subtitle) {
+  const anchor = document.getElementById("restaurants");
+  if (!anchor || document.getElementById(sectionId)) return;
+  const section = document.createElement("section");
+  section.className = "restaurant-directory winek-extra-directory";
+  section.id = sectionId;
+  section.innerHTML = '<div class="container"><div class="section-head"><div><span class="eyebrow-dark">WINEK • MOROCCO</span><h2>' + title + '</h2><p>' + subtitle + '</p></div></div><div class="restaurant-grid" id="' + sectionId + 'Grid"></div><p class="directory-note" id="' + sectionId + 'Status">جارٍ تحميل البيانات...</p></div>';
+  anchor.insertAdjacentElement("afterend", section);
+  try {
+    const rows = await getPublishedBusinesses({ category, limit: 100 });
+    const grid = document.getElementById(sectionId + "Grid");
+    if (rows.length) {
+      grid.replaceChildren(...rows.map(renderWinekBusiness));
+      document.getElementById(sectionId + "Status").textContent = "أنشطة منشورة وموثقة ضمن دليل Winek.";
+    } else {
+      document.getElementById(sectionId + "Status").textContent = "لا توجد إدراجات منشورة في هذا القسم حالياً. لن نعرض أماكن وهمية؛ ستظهر الأنشطة بعد إضافتها ومراجعتها.";
+    }
+  } catch (error) {
+    console.error("Winek category load:", category, error);
+    document.getElementById(sectionId + "Status").textContent = "تعذر تحميل هذا القسم حالياً. حاول تحديث الصفحة لاحقاً.";
+  }
+}
+
 loadWinekDirectory();
+loadAdditionalCategory("hotel", "winekHotels", "فنادق وإقامات", "اكتشف أماكن الإقامة المنشورة على Winek.");
+loadAdditionalCategory("activity", "winekActivities", "أنشطة وتجارب", "اكتشف التجارب والأنشطة المنشورة على Winek.");
 </script>
 
 </body>
