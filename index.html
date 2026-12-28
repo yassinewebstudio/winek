@@ -789,6 +789,22 @@ function winekMapUrl(business) {
 }
 
 async function showWinekBusiness(business) {
+  // Keep the curated restaurant profile, menu catalogue, social links and working hours
+  // while the directory cards themselves are loaded from Supabase.
+  const detailKeys = {
+    "the-blacksmith-agadir": "blacksmith",
+    "restaurant-rafiq-agadir": "rafiq",
+    "pure-passion-agadir": "pure",
+    "o-playa-agadir": "oplaya",
+    "ma-poele-smoke-house-agadir": "mapoele",
+    "el-toro-agadir": "eltoro"
+  };
+  const detailKey = detailKeys[business.slug];
+  if (detailKey && typeof openRestaurantDetail === "function") {
+    openRestaurantDetail(detailKey);
+    return;
+  }
+
   const modal = document.getElementById("restaurantModal");
   const content = document.getElementById("modalContent");
   if (!modal || !content) return;
