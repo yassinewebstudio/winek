@@ -128,7 +128,7 @@ export async function signInWithEmail(email) {
   const db = requireClient();
   const { data, error } = await db.auth.signInWithOtp({
     email: String(email || "").trim(),
-    options: { emailRedirectTo: window.location.origin }
+    options: { emailRedirectTo: window.location.href.split("?")[0] }
   });
   if (error) throw error;
   return data;
